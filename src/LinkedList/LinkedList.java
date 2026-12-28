@@ -4,69 +4,86 @@ package LinkedList;
 import java.util.NoSuchElementException;
 
 public class LinkedList {
- private Node head;
- private Node tail;
- private int length;
+    private Node head;
+    private Node tail;
+    private int length;
 
     class Node {
         int value;
         Node next;
+
         Node(int value) {
             this.value = value;
         }
     }
-        public LinkedList(int value) {
-           Node newNode = new Node(value);
-           head = newNode;
-           tail = newNode;
-           length = 1;
-        }
-        public Node getHead(){
-            return head;
-        }
-        public Node getTail(){
-            return tail;
-        }
-        public int getLength(){
-            return length;
-        }
 
-        public void append(int value){
+    public LinkedList(int value) {
         Node newNode = new Node(value);
-        if(length == 0 ){
+        head = newNode;
+        tail = newNode;
+        length = 1;
+    }
+
+    public Node getHead() {
+        return head;
+    }
+
+    public Node getTail() {
+        return tail;
+    }
+
+    public int getLength() {
+        return length;
+    }
+
+    public void append(int value) {
+        Node newNode = new Node(value);
+        if (length == 0) {
             head = newNode;
             tail = newNode;
-        }
-        else {
+        } else {
             tail.next = newNode;
             tail = newNode;
         }
         length++;
-        }
+    }
 
-        public void prepend(int value){
+    public void prepend(int value) {
         Node newNode = new Node(value);
-        if(length == 0) {
+        if (length == 0) {
             head = newNode;
             tail = newNode;
             length++;
-        }
-        else{
+        } else {
             newNode.next = head;
             head = newNode;
             length++;
         }
+    }
+
+
+    public Node RemoveFirst() {
+        if (length == 0) {
+            return null;
+        } else {
+            Node temp = head;
+            head = head.next;
+            temp.next = null;
+            length--;
+            if (length == 0) {
+                temp = null;
+            }
+            return temp;
         }
+    }
 
-
-        public Node RemoveLast(){
+    public Node RemoveLast() {
         Node temp = head;
         Node pre = head;
-        if(length == 0){
+        if (length == 0) {
             return null;
-        }
-        else {
-            while(temp.next != null){
+        } else {
+            while (temp.next != null) {
                 pre = temp;
                 temp = temp.next;
             }
@@ -76,9 +93,67 @@ public class LinkedList {
 
         }
         return temp;
+    }
+
+    public Node removeNode(int index){
+        if(index < 0 || index >= length){
+            return null;
         }
+        else if(index == 0){
+            RemoveFirst();
+        }
+        else if(index == length){
+            RemoveLast();
+        }
+            Node temp = getValue(index);
+            Node prev = getValue(index-1); ;
+            prev.next = temp.next;
+            temp.next  = null;
+            length--;
+        return temp;
+    }
 
 
+    public Node getValue(int index) {
+        int count = 0;
+        if (index < 0 || index >= length) {
+            return null;
+        } else {
+            Node temp = head;
+            while (count < index) {
+                temp = temp.next;
+                count++;
+            }
+            return temp;
+        }
+    }
+
+    public boolean insertNode(int index, int value) {
+        if (index < 0 || index > length || value < 0) {
+            return false;
+        } else if (index == 0) {
+            prepend(value);
+            return true;
+        } else if (index == length) {
+            append(value);
+            return true;
+        }
+        Node newNode = new Node(value);
+        Node temp = getValue(index-1);
+        newNode.next = temp.next;
+        temp.next = newNode;
+        length++;
+        return true;
+}
+
+    public boolean setNode(int index, int value){
+        Node temp = getValue(index);
+        while(temp != null){
+            temp.value = value;
+            return true;
+        }
+      return false;
+    }
 
 
         public void printList(){
