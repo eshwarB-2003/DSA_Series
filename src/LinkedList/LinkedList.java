@@ -1,6 +1,7 @@
 package LinkedList;
 
 
+import java.util.NoSuchElementException;
 
 public class LinkedList {
  private Node head;
@@ -29,6 +30,56 @@ public class LinkedList {
         public int getLength(){
             return length;
         }
+
+        public void append(int value){
+        Node newNode = new Node(value);
+        if(length == 0 ){
+            head = newNode;
+            tail = newNode;
+        }
+        else {
+            tail.next = newNode;
+            tail = newNode;
+        }
+        length++;
+        }
+
+        public void prepend(int value){
+        Node newNode = new Node(value);
+        if(length == 0) {
+            head = newNode;
+            tail = newNode;
+            length++;
+        }
+        else{
+            newNode.next = head;
+            head = newNode;
+            length++;
+        }
+        }
+
+
+        public Node RemoveLast(){
+        Node temp = head;
+        Node pre = head;
+        if(length == 0){
+            return null;
+        }
+        else {
+            while(temp.next != null){
+                pre = temp;
+                temp = temp.next;
+            }
+            tail = pre;
+            tail.next = null;
+            length--;
+
+        }
+        return temp;
+        }
+
+
+
 
         public void printList(){
         Node temp = head;
