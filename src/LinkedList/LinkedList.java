@@ -155,6 +155,41 @@ public class LinkedList {
       return false;
     }
 
+    public void reverse(){
+
+        if(length == 0){
+            System.out.println("No values to reverse ll");
+        }
+        else {
+            Node temp = head;
+            head = tail;
+            tail = temp;
+            Node before = null;
+            int count  = 0;
+            while (count < length) {
+                Node after = temp.next;
+                temp.next = before;
+                before = temp;
+                temp = after;
+                count++;
+            }
+            printAll();
+        }
+    }
+
+    public Node middleNode(){
+
+            Node fast = head;
+            Node slow = head;
+
+            while(fast.next != null && fast != null){
+                slow = slow.next;
+                fast = fast.next.next;
+            }
+        return slow;
+    }
+
+
 
         public void printList(){
         Node temp = head;
