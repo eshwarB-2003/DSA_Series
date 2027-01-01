@@ -189,6 +189,43 @@ public class LinkedList {
         return slow;
     }
 
+      public  void nthNodeFromEnd(int index){
+        if(index <= 0 ){
+            throw new IllegalArgumentException("Index must be greater than 0");
+        }
+        else if( head == null) {
+            throw new IllegalArgumentException("Linked List is empty");
+        }
+        Node fast = head;
+        Node slow = head;
+        Node prev = null;
+        int i = 0;
+        while(i < index){
+            if (fast == null) {
+                throw new IllegalArgumentException(
+                        "Index exceeds list length"
+                );
+            }
+            fast = fast.next;
+            i++;
+        }
+        if(fast == null) {
+            head = head.next;
+            length--;
+            return;
+        }
+
+
+        while(fast != null){
+            prev = slow;
+            fast = fast.next;
+            slow = slow.next;
+        }
+        prev.next = slow.next;
+        length--;
+      }
+
+
 
 
         public void printList(){
